@@ -1,0 +1,5 @@
+# Local / private
+DESIGN.md
+*.pdf
+nul
+.DS_Store
