@@ -11,99 +11,139 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="page">
-    <aside class="profile-rail" aria-label="个人档案">
-      <div class="avatar-wrap">
-        <img
-          class="avatar"
-          src="images/me.jpg"
-          alt="朱翔宇的照片"
-          width="220"
-          height="220"
-        />
-      </div>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">ZX</span>
+        <span class="brand-text">
+          <strong data-zh="朱翔宇" data-en="Xiangyu Zhu">朱翔宇</strong>
+          <small data-zh="华中科技大学 · 计算机学院" data-en="School of CS, HUST">华中科技大学 · 计算机学院</small>
+        </span>
+      </a>
 
-      <h1 class="name">朱翔宇</h1>
-      <p class="name-en">Xiangyu Zhu</p>
-      <p class="affiliation">华中科技大学 · 计算机学院</p>
-      <p class="affiliation-sub">Ph.D. Student · Since 2026.09</p>
-
-      <div class="tag-list" aria-label="研究兴趣">
-        <span class="tag">高性能存储</span>
-        <span class="tag">近存计算</span>
-        <span class="tag">系统软件</span>
-        <span class="tag">FPGA</span>
-        <span class="tag">高效推理</span>
-      </div>
-
-      <ul class="meta-list">
-        <li>
-          <span class="meta-label">Email</span>
-          <a href="mailto:hustxiangyu@hust.edu.cn">hustxiangyu@hust.edu.cn</a>
-        </li>
-        <li>
-          <span class="meta-label">Origin</span>
-          <span>江苏 · 淮安</span>
-        </li>
-      </ul>
-
-      <nav class="side-nav" aria-label="页面目录">
-        <a href="#about">About</a>
-        <a href="#education">Education</a>
-        <a href="#news">News</a>
-        <a href="#research">Research</a>
-        <a href="#awards">Awards</a>
-        <a href="#service">Service</a>
-        <a href="#skills">Skills</a>
+      <nav class="top-nav" aria-label="页面目录">
+        <a href="#about" data-zh="关于" data-en="About">关于</a>
+        <a href="#education" data-zh="教育" data-en="Education">教育</a>
+        <a href="#news" data-zh="动态" data-en="News">动态</a>
+        <a href="#research" data-zh="科研" data-en="Research">科研</a>
+        <a href="#awards" data-zh="荣誉" data-en="Awards">荣誉</a>
+        <a href="#skills" data-zh="技能" data-en="Skills">技能</a>
       </nav>
-    </aside>
 
-    <main class="main">
-      <header class="hero">
-        <p class="eyebrow">Personal Academic Homepage</p>
-        <h2 class="hero-title">研究与工程兴趣集中在：<br /><em>高性能存储、近存计算与系统级加速</em></h2>
-        <p class="hero-lead">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="zh" aria-pressed="true">中</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="page" id="top">
+    <section class="hero-card">
+      <div class="hero-profile">
+        <div class="avatar-wrap">
+          <img class="avatar" src="images/me.jpg" alt="朱翔宇" width="220" height="220" />
+        </div>
+        <div class="hero-identity">
+          <p class="eyebrow" data-zh="Personal Academic Homepage" data-en="Personal Academic Homepage">Personal Academic Homepage</p>
+          <h1 class="name">朱翔宇 <span class="name-sep">/</span> <span class="name-en-inline">Xiangyu Zhu</span></h1>
+          <p class="affiliation" data-zh="华中科技大学 · 计算机学院 · 博士一年级（2026.09 入学）" data-en="School of Computer Science, HUST · Ph.D. Year 1 (from 2026.09)">华中科技大学 · 计算机学院 · 博士一年级（2026.09 入学）</p>
+          <p class="affiliation-sub">High-performance Storage</p>
+
+          <div class="tag-list" aria-label="研究兴趣">
+            <span class="tag" data-zh="高性能存储" data-en="High-performance Storage">高性能存储</span>
+            <span class="tag" data-zh="近存计算" data-en="Near-memory Computing">近存计算</span>
+            <span class="tag" data-zh="系统软件" data-en="Systems Software">系统软件</span>
+            <span class="tag">FPGA</span>
+            <span class="tag" data-zh="高效推理" data-en="Efficient Inference">高效推理</span>
+          </div>
+
+          <ul class="meta-list">
+            <li>
+              <span class="meta-label">Email</span>
+              <a href="mailto:hustxiangyu@hust.edu.cn">hustxiangyu@hust.edu.cn</a>
+            </li>
+            <li>
+              <span class="meta-label" data-zh="籍贯" data-en="Origin">籍贯</span>
+              <span data-zh="江苏 · 淮安" data-en="Huai'an, Jiangsu">江苏 · 淮安</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h2 class="hero-title">
+          <span data-zh="研究与工程兴趣集中在：" data-en="Research focus">研究与工程兴趣集中在：</span><br />
+          <em data-zh="高性能存储、近存计算与系统级加速" data-en="High-performance storage, near-memory computing, and system-level acceleration">高性能存储、近存计算与系统级加速</em>
+        </h2>
+        <p class="hero-lead" data-zh="华中科技大学计算机学院博士一年级（2026.09 入学）。研究方向为高性能存储，并持续关注硬件—软件协同、堆叠近存计算上的大模型推理加速，以及资源受限系统中的实时视觉处理。" data-en="First-year Ph.D. student at the School of Computer Science, HUST (from 2026.09), working on high-performance storage, with ongoing interest in hardware–software co-design, LLM inference on stacked near-memory systems, and real-time vision on resource-constrained platforms.">
           华中科技大学计算机学院博士一年级（2026.09 入学）。研究方向为高性能存储，并持续关注硬件—软件协同、堆叠近存计算上的大模型推理加速，以及资源受限系统中的实时视觉处理。
         </p>
-      </header>
+        <div class="stat-row" aria-label="学业概况">
+          <div class="stat-chip">
+            <span class="stat-k" data-zh="在读" data-en="Status">在读</span>
+            <span class="stat-v" data-zh="博士一年级" data-en="Ph.D. Year 1">博士一年级</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-k" data-zh="入学" data-en="Since">入学</span>
+            <span class="stat-v">2026.09</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-k" data-zh="方向" data-en="Focus">方向</span>
+            <span class="stat-v" data-zh="高性能存储" data-en="High-perf. Storage">高性能存储</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
+    <main class="main">
       <section id="about" class="section">
         <div class="section-head">
-          <h2>About</h2>
-          <p class="section-kicker">简介</p>
+          <h2 data-zh="关于我" data-en="About">关于我</h2>
+          <p class="section-kicker" data-zh="简介与研究兴趣" data-en="Bio &amp; interests">简介与研究兴趣</p>
         </div>
-        <div class="prose">
-          <p>
-            我是华中科技大学计算机学院博士一年级研究生（2026.09 入学），研究方向为<strong>高性能存储</strong>。本科就读于武汉理工大学通信工程专业（2022.09 — 2026.06）。研究中我习惯从<strong>系统约束</strong>出发：在资源受限的国产 FPGA 上完成 CNN 部署与 ISP 流水线，并在中国科学院计算技术研究所参与堆叠 DRAM NDP 上的 MoE 推理加速。
-          </p>
-          <p>
-            目前关注的问题包括：高性能存储体系结构、近存/存内计算上的负载均衡与数据布局，以及模型—硬件协同的高效推理。
-          </p>
+        <div class="about-grid">
+          <div class="prose">
+            <p data-zh="我是华中科技大学计算机学院博士一年级研究生（2026.09 入学），研究方向为高性能存储。本科就读于武汉理工大学通信工程专业（2022.09 — 2026.06）。研究中我习惯从系统约束出发：在资源受限的国产 FPGA 上完成 CNN 部署与 ISP 流水线，并在中国科学院计算技术研究所参与堆叠 DRAM NDP 上的 MoE 推理加速。" data-en="I am a first-year Ph.D. student at the School of Computer Science, HUST (from 2026.09), focusing on high-performance storage. I received my B.Eng. in Communication Engineering from Wuhan University of Technology (2022.09 — 2026.06). My work starts from system constraints: deploying CNNs and ISP pipelines on resource-limited domestic FPGAs, and accelerating MoE inference on stacked DRAM NDP systems at the Institute of Computing Technology, CAS.">
+              我是华中科技大学计算机学院博士一年级研究生（2026.09 入学），研究方向为高性能存储。本科就读于武汉理工大学通信工程专业（2022.09 — 2026.06）。研究中我习惯从<strong>系统约束</strong>出发：在资源受限的国产 FPGA 上完成 CNN 部署与 ISP 流水线，并在中国科学院计算技术研究所参与堆叠 DRAM NDP 上的 MoE 推理加速。
+            </p>
+            <p data-zh="目前关注的问题包括：高性能存储体系结构、近存/存内计算上的负载均衡与数据布局，以及模型—硬件协同的高效推理。" data-en="Current interests include high-performance storage architectures, load balancing and data placement for near-/in-memory computing, and efficient model–hardware co-design for inference.">
+              目前关注的问题包括：高性能存储体系结构、近存/存内计算上的负载均衡与数据布局，以及模型—硬件协同的高效推理。
+            </p>
+          </div>
+          <aside class="interest-panel">
+            <h3 data-zh="研究关键词" data-en="Keywords">研究关键词</h3>
+            <ul>
+              <li data-zh="高性能存储体系结构" data-en="High-performance storage architecture">高性能存储体系结构</li>
+              <li data-zh="近存 / 存内计算" data-en="Near- and in-memory computing">近存 / 存内计算</li>
+              <li data-zh="异构加速与负载均衡" data-en="Heterogeneous acceleration &amp; load balancing">异构加速与负载均衡</li>
+              <li data-zh="边缘端视觉系统" data-en="Edge vision systems">边缘端视觉系统</li>
+            </ul>
+          </aside>
         </div>
       </section>
 
       <section id="education" class="section">
         <div class="section-head">
-          <h2>Education</h2>
-          <p class="section-kicker">教育背景</p>
+          <h2 data-zh="教育背景" data-en="Education">教育背景</h2>
+          <p class="section-kicker" data-zh="Education" data-en="教育背景">Education</p>
         </div>
         <div class="edu-stack">
           <article class="edu-card">
             <div class="edu-top">
               <div>
-                <h3>华中科技大学</h3>
-                <p class="edu-meta">计算机学院 · 博士 · 2026.09 — Present</p>
+                <h3 data-zh="华中科技大学" data-en="Huazhong University of Science and Technology">华中科技大学</h3>
+                <p class="edu-meta" data-zh="计算机学院 · 博士 · 2026.09 — Present" data-en="School of Computer Science · Ph.D. · 2026.09 — Present">计算机学院 · 博士 · 2026.09 — Present</p>
               </div>
-              <span class="pill">研究方向 · 高性能存储</span>
+              <span class="pill" data-zh="研究方向 · 高性能存储" data-en="Focus · High-performance storage">研究方向 · 高性能存储</span>
             </div>
           </article>
           <article class="edu-card">
             <div class="edu-top">
               <div>
-                <h3>武汉理工大学</h3>
-                <p class="edu-meta">通信工程 · 本科 · 2022.09 — 2026.06</p>
+                <h3 data-zh="武汉理工大学" data-en="Wuhan University of Technology">武汉理工大学</h3>
+                <p class="edu-meta" data-zh="通信工程 · 本科 · 2022.09 — 2026.06" data-en="Communication Engineering · B.Eng. · 2022.09 — 2026.06">通信工程 · 本科 · 2022.09 — 2026.06</p>
               </div>
-              <span class="pill">双一流 · 211 · 985 创新平台</span>
+              <span class="pill" data-zh="双一流 · 211 · 985 创新平台" data-en="Double First-Class · 211 · 985 Platform">双一流 · 211 · 985 创新平台</span>
             </div>
           </article>
         </div>
@@ -111,50 +151,50 @@
 
       <section id="news" class="section">
         <div class="section-head">
-          <h2>News</h2>
-          <p class="section-kicker">近期动态</p>
+          <h2 data-zh="近期动态" data-en="News">近期动态</h2>
+          <p class="section-kicker" data-zh="News" data-en="Recent">News</p>
         </div>
         <ul class="timeline">
           <li>
             <time datetime="2026-09">2026.09</time>
             <div>
-              <p><strong>华中科技大学计算机学院博士入学</strong> · 研究方向：高性能存储</p>
+              <p><strong data-zh="华中科技大学计算机学院博士入学" data-en="Joined Ph.D. program, School of CS, HUST">华中科技大学计算机学院博士入学</strong> · <span data-zh="研究方向：高性能存储" data-en="Focus: high-performance storage">研究方向：高性能存储</span></p>
               <p class="muted">Ph.D. Year 1 · High-performance storage</p>
             </div>
           </li>
           <li>
             <time datetime="2025">2025</time>
             <div>
-              <p><strong>全国一等奖</strong> · 第九届全国大学生集成电路创新创业大赛</p>
-              <p class="muted">基于国产 eHiWAY FPGA 的交通视频监控系统 · 核心成员</p>
+              <p><strong data-zh="全国一等奖" data-en="National First Prize">全国一等奖</strong> · <span data-zh="第九届全国大学生集成电路创新创业大赛" data-en="9th National Undergraduate IC Innovation &amp; Entrepreneurship Contest">第九届全国大学生集成电路创新创业大赛</span></p>
+              <p class="muted" data-zh="基于国产 eHiWAY FPGA 的交通视频监控系统 · 核心成员" data-en="Traffic video monitoring on domestic eHiWAY FPGA · Core member">基于国产 eHiWAY FPGA 的交通视频监控系统 · 核心成员</p>
             </div>
           </li>
           <li>
             <time datetime="2025">2025</time>
             <div>
-              <p><strong>湖北赛区二等奖</strong> · 第十二届“大唐杯”全国大学生新一代信息通信技术大赛</p>
-              <p class="muted">省级奖项</p>
+              <p><strong data-zh="湖北赛区二等奖" data-en="Hubei Second Prize">湖北赛区二等奖</strong> · <span data-zh="第十二届“大唐杯”全国大学生新一代信息通信技术大赛" data-en="12th “Datang Cup” National New-Generation ICT Contest">第十二届“大唐杯”全国大学生新一代信息通信技术大赛</span></p>
+              <p class="muted" data-zh="省级奖项" data-en="Provincial award">省级奖项</p>
             </div>
           </li>
           <li>
             <time datetime="2025">2025</time>
             <div>
-              <p><strong>湖北赛区三等奖</strong> · TI 杯全国大学生电子设计竞赛</p>
-              <p class="muted">省级奖项</p>
+              <p><strong data-zh="湖北赛区三等奖" data-en="Hubei Third Prize">湖北赛区三等奖</strong> · <span data-zh="TI 杯全国大学生电子设计竞赛" data-en="TI Cup National Undergraduate Electronic Design Contest">TI 杯全国大学生电子设计竞赛</span></p>
+              <p class="muted" data-zh="省级奖项" data-en="Provincial award">省级奖项</p>
             </div>
           </li>
           <li>
             <time datetime="2025">2025</time>
             <div>
-              <p><strong>中科院计算所实习</strong> · MoE 模型在堆叠 NDP 硬件上的推理加速</p>
-              <p class="muted">实习导师：王颖 · 资源利用率由 60%–77% 提升至 90%</p>
+              <p><strong data-zh="中科院计算所实习" data-en="Internship at ICT, CAS">中科院计算所实习</strong> · <span data-zh="MoE 模型在堆叠 NDP 硬件上的推理加速" data-en="MoE inference acceleration on stacked NDP hardware">MoE 模型在堆叠 NDP 硬件上的推理加速</span></p>
+              <p class="muted" data-zh="实习导师：王颖 · 资源利用率由 60%–77% 提升至 90%" data-en="Advisor: Ying Wang · Utilization 60–77% → 90%">实习导师：王颖 · 资源利用率由 60%–77% 提升至 90%</p>
             </div>
           </li>
           <li>
             <time datetime="2024">2024</time>
             <div>
-              <p><strong>全国一等奖</strong> · 第七届全国大学生嵌入式芯片与系统设计竞赛（FPGA 创新设计）</p>
-              <p class="muted">国产安路 PH1A90 实时视频处理系统 · 团队负责人</p>
+              <p><strong data-zh="全国一等奖" data-en="National First Prize">全国一等奖</strong> · <span data-zh="第七届全国大学生嵌入式芯片与系统设计竞赛（FPGA 创新设计）" data-en="7th National Embedded Chip &amp; System Design Contest (FPGA)">第七届全国大学生嵌入式芯片与系统设计竞赛（FPGA 创新设计）</span></p>
+              <p class="muted" data-zh="国产安路 PH1A90 实时视频处理系统 · 团队负责人" data-en="Real-time video system on Anlogic PH1A90 · Team lead">国产安路 PH1A90 实时视频处理系统 · 团队负责人</p>
             </div>
           </li>
         </ul>
@@ -162,62 +202,61 @@
 
       <section id="research" class="section">
         <div class="section-head">
-          <h2>Research &amp; Projects</h2>
-          <p class="section-kicker">科研与项目</p>
+          <h2 data-zh="科研与项目" data-en="Research &amp; Projects">科研与项目</h2>
+          <p class="section-kicker" data-zh="Research" data-en="Selected work">Research</p>
         </div>
-
         <div class="project-list">
           <article class="project-card">
             <div class="project-meta">
               <span class="year">2025 — Present</span>
-              <span class="role">研究实习</span>
+              <span class="role" data-zh="研究实习" data-en="Research Intern">研究实习</span>
             </div>
-            <h3>MoE 模型在堆叠 NDP 硬件上的推理加速</h3>
-            <p class="project-org">中国科学院计算技术研究所 · 实习导师：王颖</p>
-            <p>
+            <h3 data-zh="MoE 模型在堆叠 NDP 硬件上的推理加速" data-en="MoE Inference Acceleration on Stacked NDP Hardware">MoE 模型在堆叠 NDP 硬件上的推理加速</h3>
+            <p class="project-org" data-zh="中国科学院计算技术研究所 · 实习导师：王颖" data-en="Institute of Computing Technology, CAS · Advisor: Ying Wang">中国科学院计算技术研究所 · 实习导师：王颖</p>
+            <p data-zh="在分布式堆叠 DRAM NDP 架构上部署 MoE，提出“专家分组 + 动态调整”策略：结合硬件拓扑、模型结构与 trace 数据进行静态分组并少量复制专家，优化负载与通信；运行时预测负载并动态调整副本比例、复制或交换专家。" data-en="Deploy MoE on distributed stacked-DRAM NDP, with an expert-grouping + dynamic-replication strategy: static grouping using topology, model structure, and traces; runtime load prediction adjusts replica ratios and expert placement/swap.">
               在分布式堆叠 DRAM NDP 架构上部署 MoE，提出“专家分组 + 动态调整”策略：结合硬件拓扑、模型结构与 trace 数据进行静态分组并少量复制专家，优化负载与通信；运行时预测负载并动态调整副本比例、复制或交换专家。
             </p>
             <p class="result-line">
-              <span class="result-label">结果</span>
-              资源利用率由 baseline 的 60%–77% 提升至 90%，通信开销降低约 10%。
+              <span class="result-label" data-zh="结果" data-en="Result">结果</span>
+              <span data-zh="资源利用率由 baseline 的 60%–77% 提升至 90%，通信开销降低约 10%。" data-en="Resource utilization improved from 60–77% baseline to 90%; communication overhead reduced by ~10%.">资源利用率由 baseline 的 60%–77% 提升至 90%，通信开销降低约 10%。</span>
             </p>
           </article>
 
           <article class="project-card">
             <div class="project-meta">
               <span class="year">2024 — 2025</span>
-              <span class="role">团队负责人</span>
+              <span class="role" data-zh="团队负责人" data-en="Team Lead">团队负责人</span>
             </div>
-            <h3>基于国产安路 PH1A90 的实时视频处理系统</h3>
-            <p class="project-org">全国大学生嵌入式芯片与系统设计竞赛</p>
+            <h3 data-zh="基于国产安路 PH1A90 的实时视频处理系统" data-en="Real-time Video Processing on Domestic Anlogic PH1A90 FPGA">基于国产安路 PH1A90 的实时视频处理系统</h3>
+            <p class="project-org" data-zh="全国大学生嵌入式芯片与系统设计竞赛" data-en="National Undergraduate Embedded Chip &amp; System Design Contest">全国大学生嵌入式芯片与系统设计竞赛</p>
             <ul class="bullets">
-              <li>CNN 神经网络移植：将 CNN 部署到国产 FPGA，完成模型量化与硬件优化，实现边缘端高效手势识别。</li>
-              <li>图像 ISP 算法：在 FPGA 上实现去马赛克（Demosaic）、自动白平衡（AWB）、色彩校正（CCM）、无极缩放与人脸识别等核心功能。</li>
+              <li data-zh="CNN 神经网络移植：将 CNN 部署到国产 FPGA，完成模型量化与硬件优化，实现边缘端高效手势识别。" data-en="CNN porting: deploy CNNs on domestic FPGA with quantization and hardware optimization for efficient edge gesture recognition.">CNN 神经网络移植：将 CNN 部署到国产 FPGA，完成模型量化与硬件优化，实现边缘端高效手势识别。</li>
+              <li data-zh="图像 ISP 算法：在 FPGA 上实现去马赛克（Demosaic）、自动白平衡（AWB）、色彩校正（CCM）、无极缩放与人脸识别等核心功能。" data-en="ISP pipeline: demosaic, AWB, CCM, seamless zoom, and face recognition on FPGA.">图像 ISP 算法：在 FPGA 上实现去马赛克（Demosaic）、自动白平衡（AWB）、色彩校正（CCM）、无极缩放与人脸识别等核心功能。</li>
             </ul>
           </article>
 
           <article class="project-card">
             <div class="project-meta">
               <span class="year">2024 — 2025</span>
-              <span class="role">团队负责人 · 国创项目</span>
+              <span class="role" data-zh="团队负责人 · 国创项目" data-en="Team Lead · National Innovation Project">团队负责人 · 国创项目</span>
             </div>
-            <h3>基于逆向设计的高质量超表面全息成像</h3>
-            <p class="project-org">国家级大学生创新创业训练计划项目</p>
+            <h3 data-zh="基于逆向设计的高质量超表面全息成像" data-en="High-quality Metasurface Holography via Inverse Design">基于逆向设计的高质量超表面全息成像</h3>
+            <p class="project-org" data-zh="国家级大学生创新创业训练计划项目" data-en="National Undergraduate Innovation &amp; Entrepreneurship Training Program">国家级大学生创新创业训练计划项目</p>
             <ul class="bullets">
-              <li>构建基于 DNN/INN 的逆向设计模型，训练数据覆盖 0–2π 全相位，缩短超表面单元设计周期并提升全息成像精度。</li>
-              <li>使用 CST 生成覆盖 940 nm 波段的纯相位控制数据集，并对设计结构进行全波仿真验证。</li>
+              <li data-zh="构建基于 DNN/INN 的逆向设计模型，训练数据覆盖 0–2π 全相位，缩短超表面单元设计周期并提升全息成像精度。" data-en="Build DNN/INN inverse-design models trained over full 0–2π phase space, shortening unit design cycles and improving hologram quality.">构建基于 DNN/INN 的逆向设计模型，训练数据覆盖 0–2π 全相位，缩短超表面单元设计周期并提升全息成像精度。</li>
+              <li data-zh="使用 CST 生成覆盖 940 nm 波段的纯相位控制数据集，并对设计结构进行全波仿真验证。" data-en="Generate a pure-phase control dataset at 940 nm with CST and validate structures via full-wave simulation.">使用 CST 生成覆盖 940 nm 波段的纯相位控制数据集，并对设计结构进行全波仿真验证。</li>
             </ul>
           </article>
 
           <article class="project-card">
             <div class="project-meta">
               <span class="year">2025 — 2026</span>
-              <span class="role">核心成员</span>
+              <span class="role" data-zh="核心成员" data-en="Core Member">核心成员</span>
             </div>
-            <h3>基于国产 eHiWAY FPGA 的交通视频监控系统</h3>
-            <p class="project-org">第九届全国大学生集成电路创新创业大赛</p>
+            <h3 data-zh="基于国产 eHiWAY FPGA 的交通视频监控系统" data-en="Traffic Video Monitoring on Domestic eHiWAY FPGA">基于国产 eHiWAY FPGA 的交通视频监控系统</h3>
+            <p class="project-org" data-zh="第九届全国大学生集成电路创新创业大赛" data-en="9th National Undergraduate IC Innovation &amp; Entrepreneurship Contest">第九届全国大学生集成电路创新创业大赛</p>
             <ul class="bullets">
-              <li>在板卡资源受限条件下完成 CNN 部署，并融合图像分割与特征点匹配，形成可标注目标位置的 RCNN 流程。</li>
+              <li data-zh="在板卡资源受限条件下完成 CNN 部署，并融合图像分割与特征点匹配，形成可标注目标位置的 RCNN 流程。" data-en="Deploy CNNs under tight board resources, combining segmentation and feature matching into an RCNN-style pipeline for target localization.">在板卡资源受限条件下完成 CNN 部署，并融合图像分割与特征点匹配，形成可标注目标位置的 RCNN 流程。</li>
             </ul>
           </article>
         </div>
@@ -225,80 +264,77 @@
 
       <section id="awards" class="section">
         <div class="section-head">
-          <h2>Awards &amp; Honors</h2>
-          <p class="section-kicker">竞赛与荣誉</p>
+          <h2 data-zh="竞赛与荣誉" data-en="Awards &amp; Honors">竞赛与荣誉</h2>
+          <p class="section-kicker" data-zh="Awards" data-en="Selected awards">Awards</p>
         </div>
-
         <div class="award-grid">
           <div class="award-group">
-            <h3>国家级</h3>
+            <h3 data-zh="国家级" data-en="National">国家级</h3>
             <ul class="award-list">
               <li>
                 <span class="award-year">2025</span>
                 <div>
-                  <strong>全国一等奖</strong>
-                  <span>第九届全国大学生集成电路创新创业大赛</span>
+                  <strong data-zh="全国一等奖" data-en="National First Prize">全国一等奖</strong>
+                  <span data-zh="第九届全国大学生集成电路创新创业大赛" data-en="9th National Undergraduate IC Innovation Contest">第九届全国大学生集成电路创新创业大赛</span>
                 </div>
               </li>
               <li>
                 <span class="award-year">2024</span>
                 <div>
-                  <strong>全国一等奖</strong>
-                  <span>第七届全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计大赛</span>
+                  <strong data-zh="全国一等奖" data-en="National First Prize">全国一等奖</strong>
+                  <span data-zh="第七届全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计大赛" data-en="7th National Embedded Chip &amp; System Design Contest · FPGA Track">第七届全国大学生嵌入式芯片与系统设计竞赛 · FPGA 创新设计大赛</span>
                 </div>
               </li>
             </ul>
           </div>
-
           <div class="award-group">
-            <h3>省级</h3>
+            <h3 data-zh="省级" data-en="Provincial">省级</h3>
             <ul class="award-list">
               <li>
                 <span class="award-year">2025</span>
                 <div>
-                  <strong>湖北赛区二等奖</strong>
-                  <span>第十二届“大唐杯”全国大学生新一代信息通信技术大赛</span>
+                  <strong data-zh="湖北赛区二等奖" data-en="Hubei Second Prize">湖北赛区二等奖</strong>
+                  <span data-zh="第十二届“大唐杯”全国大学生新一代信息通信技术大赛" data-en="12th “Datang Cup” National New-Generation ICT Contest">第十二届“大唐杯”全国大学生新一代信息通信技术大赛</span>
                 </div>
               </li>
               <li>
                 <span class="award-year">2025</span>
                 <div>
-                  <strong>湖北赛区三等奖</strong>
-                  <span>TI 杯全国大学生电子设计竞赛</span>
+                  <strong data-zh="湖北赛区三等奖" data-en="Hubei Third Prize">湖北赛区三等奖</strong>
+                  <span data-zh="TI 杯全国大学生电子设计竞赛" data-en="TI Cup National Undergraduate Electronic Design Contest">TI 杯全国大学生电子设计竞赛</span>
                 </div>
               </li>
             </ul>
           </div>
-
           <div class="award-group">
-            <h3>校级</h3>
+            <h3 data-zh="校级" data-en="University">校级</h3>
             <ul class="award-list">
               <li>
                 <span class="award-year">2024</span>
                 <div>
-                  <strong>校一等奖学金</strong>
-                  <span>武汉理工大学</span>
+                  <strong data-zh="校一等奖学金" data-en="First-Class Scholarship">校一等奖学金</strong>
+                  <span data-zh="武汉理工大学" data-en="Wuhan University of Technology">武汉理工大学</span>
                 </div>
               </li>
               <li>
                 <span class="award-year">2024</span>
                 <div>
-                  <strong>校级优秀共青团干部</strong>
-                  <span>武汉理工大学</span>
+                  <strong data-zh="校级优秀共青团干部" data-en="Outstanding CYL Cadre">校级优秀共青团干部</strong>
+                  <span data-zh="武汉理工大学" data-en="Wuhan University of Technology">武汉理工大学</span>
                 </div>
               </li>
               <li>
                 <span class="award-year">2023</span>
                 <div>
-                  <strong>校一等奖学金</strong>
-                  <span>武汉理工大学</span>
+                  <strong data-zh="校一等奖学金" data-en="First-Class Scholarship">校一等奖学金</strong>
+                  <span data-zh="武汉理工大学" data-en="Wuhan University of Technology">武汉理工大学</span>
                 </div>
               </li>
               <li>
                 <span class="award-year">2023</span>
                 <div>
-                  <strong>校级三好学生</strong>
-                  <span>武汉理工大学</span>
+                  <strong data-zh="校级三好学生" data-en="Merit Student">校级三好学生</strong>
+                  <span data-zh="武汉理工大学" data-en="Wuhan University of Technology">武汉理工大学</span>
                 </div>
               </li>
             </ul>
@@ -308,22 +344,22 @@
 
       <section id="service" class="section">
         <div class="section-head">
-          <h2>Leadership &amp; Service</h2>
-          <p class="section-kicker">学生工作</p>
+          <h2 data-zh="学生工作" data-en="Leadership &amp; Service">学生工作</h2>
+          <p class="section-kicker">Service</p>
         </div>
         <div class="service-list">
           <article class="service-item">
             <span class="year">2024 — 2025</span>
             <div>
-              <h3>武汉理工大学摄影协会</h3>
-              <p>会长</p>
+              <h3 data-zh="武汉理工大学摄影协会" data-en="WHUT Photography Association">武汉理工大学摄影协会</h3>
+              <p data-zh="会长" data-en="President">会长</p>
             </div>
           </article>
           <article class="service-item">
             <span class="year">2023 — 2024</span>
             <div>
-              <h3>信息工程学院青年志愿者协会</h3>
-              <p>副会长</p>
+              <h3 data-zh="信息工程学院青年志愿者协会" data-en="School of Information Engineering Youth Volunteer Association">信息工程学院青年志愿者协会</h3>
+              <p data-zh="副会长" data-en="Vice President">副会长</p>
             </div>
           </article>
         </div>
@@ -331,28 +367,28 @@
 
       <section id="skills" class="section">
         <div class="section-head">
-          <h2>Skills</h2>
-          <p class="section-kicker">专业技能</p>
+          <h2 data-zh="专业技能" data-en="Skills">专业技能</h2>
+          <p class="section-kicker">Skills</p>
         </div>
         <div class="skills-grid">
           <div class="skill-block">
-            <h3>硬件与嵌入式</h3>
-            <p>主流 FPGA 与 STM32 开发；嵌入式系统设计；UART / SPI / SDIO / FSMC 等接口协议</p>
+            <h3 data-zh="硬件与嵌入式" data-en="Hardware &amp; Embedded">硬件与嵌入式</h3>
+            <p data-zh="主流 FPGA 与 STM32 开发；嵌入式系统设计；UART / SPI / SDIO / FSMC 等接口协议" data-en="Mainstream FPGA and STM32 development; embedded system design; UART / SPI / SDIO / FSMC and related protocols.">主流 FPGA 与 STM32 开发；嵌入式系统设计；UART / SPI / SDIO / FSMC 等接口协议</p>
           </div>
           <div class="skill-block">
-            <h3>存储与系统</h3>
-            <p>高性能存储体系结构；近存计算与数据布局；负载均衡与系统级性能优化</p>
+            <h3 data-zh="存储与系统" data-en="Storage &amp; Systems">存储与系统</h3>
+            <p data-zh="高性能存储体系结构；近存计算与数据布局；负载均衡与系统级性能优化" data-en="High-performance storage architecture; near-memory computing and data placement; load balancing and system-level optimization.">高性能存储体系结构；近存计算与数据布局；负载均衡与系统级性能优化</p>
           </div>
           <div class="skill-block">
-            <h3>仿真与设计</h3>
-            <p>CST 电磁仿真、Altium Designer 电路设计、Multisim 电路仿真</p>
+            <h3 data-zh="仿真与设计" data-en="Simulation &amp; Design">仿真与设计</h3>
+            <p data-zh="CST 电磁仿真、Altium Designer 电路设计、Multisim 电路仿真" data-en="CST electromagnetic simulation, Altium Designer PCB design, Multisim circuit simulation.">CST 电磁仿真、Altium Designer 电路设计、Multisim 电路仿真</p>
           </div>
         </div>
       </section>
 
       <footer class="footer">
-        <p>© 2025 朱翔宇 · Built as an academic GitHub Pages style homepage</p>
-        <p class="muted">内容整理自个人简历；如需更新，请修改页面中的对应段落。</p>
+        <p>© 2026 朱翔宇 · Xiangyu Zhu</p>
+        <p class="muted" data-zh="学术个人主页 · GitHub Pages" data-en="Academic homepage · GitHub Pages">学术个人主页 · GitHub Pages</p>
       </footer>
     </main>
   </div>

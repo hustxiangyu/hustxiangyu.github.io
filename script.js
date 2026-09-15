@@ -1,9 +1,11 @@
 (() => {
   const sections = Array.from(document.querySelectorAll("main .section[id]"));
-  const navLinks = Array.from(document.querySelectorAll(".side-nav a"));
+  const navLinks = Array.from(document.querySelectorAll(".top-nav a"));
+  const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
+  const i18nNodes = Array.from(document.querySelectorAll("[data-zh][data-en]"));
 
   const setActive = () => {
-    const y = window.scrollY + 120;
+    const y = window.scrollY + 96;
     let current = sections[0]?.id;
 
     for (const section of sections) {
@@ -16,8 +18,43 @@
     });
   };
 
+  const applyLang = (lang) => {
+    const next = lang === "en" ? "en" : "zh";
+    document.documentElement.lang = next === "en" ? "en" : "zh-CN";
+
+    i18nNodes.forEach((node) => {
+      const value = node.getAttribute(next === "en" ? "data-en" : "data-zh");
+      if (value != null) node.textContent = value;
+    });
+
+    langButtons.forEach((btn) => {
+      const active = btn.dataset.lang === next;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+
+    try {
+      localStorage.setItem("site-lang", next);
+    } catch (_) {
+      /* ignore */
+    }
+  };
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener("click", () => applyLang(btn.dataset.lang || "zh"));
+  });
+
+  let initial = "zh";
+  try {
+    const saved = localStorage.getItem("site-lang");
+    if (saved === "en" || saved === "zh") initial = saved;
+  } catch (_) {
+    /* ignore */
+  }
+  applyLang(initial);
+
   const revealTargets = document.querySelectorAll(
-    ".section, .project-card, .edu-card, .award-group, .service-item, .skill-block"
+    ".section, .project-card, .edu-card, .award-group, .service-item, .skill-block, .hero-card"
   );
 
   revealTargets.forEach((el) => el.classList.add("reveal"));
@@ -32,7 +69,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -8% 0px" }
+      { threshold: 0.06, rootMargin: "0px 0px -6% 0px" }
     );
 
     revealTargets.forEach((el) => observer.observe(el));
