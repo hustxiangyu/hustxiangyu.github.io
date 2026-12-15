@@ -100,11 +100,11 @@ h1 {
   object-fit: cover;
   width: 100%;
   height: 100%;
-  /* Anchor the crop just below the face in both portrait frames. */
-  --focus: 51.3% 58%;
+  /* Keep the face in the upper third of both portrait frames. */
+  --focus: 51.3% 62%;
   object-position: var(--focus);
   transform-origin: var(--focus);
-  transform: scale(3.5);
+  transform: scale(2.45);
 }
 .bio { color: var(--text); font-size: 17px; line-height: 1.95; margin: 19px 0; }
 .contacts { gap: 6px 26px; flex-wrap: wrap; align-self: start; }
