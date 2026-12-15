@@ -1,82 +1,69 @@
-(() => {
-  const sections = Array.from(document.querySelectorAll("main .section[id]"));
-  const navLinks = Array.from(document.querySelectorAll(".top-nav a"));
-  const langButtons = Array.from(document.querySelectorAll(".lang-btn"));
-  const i18nNodes = Array.from(document.querySelectorAll("[data-zh][data-en]"));
+const nav = document.querySelector("nav");
+const links = [...nav.querySelectorAll("a")];
+const sections = links.map(link => document.querySelector(link.hash));
+const languageButtons = document.querySelectorAll("[data-lang]");
+const translations = [...document.querySelectorAll("[data-en]")].map(node => ({
+  node, zh: node.textContent, en: node.dataset.en
+}));
 
-  const setActive = () => {
-    const y = window.scrollY + 96;
-    let current = sections[0]?.id;
-
-    for (const section of sections) {
-      if (section.offsetTop <= y) current = section.id;
-    }
-
-    navLinks.forEach((link) => {
-      const href = link.getAttribute("href") || "";
-      link.classList.toggle("is-active", href === `#${current}`);
-    });
-  };
-
-  const applyLang = (lang) => {
-    const next = lang === "en" ? "en" : "zh";
-    document.documentElement.lang = next === "en" ? "en" : "zh-CN";
-
-    i18nNodes.forEach((node) => {
-      const value = node.getAttribute(next === "en" ? "data-en" : "data-zh");
-      if (value != null) node.textContent = value;
-    });
-
-    langButtons.forEach((btn) => {
-      const active = btn.dataset.lang === next;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-pressed", active ? "true" : "false");
-    });
-
-    try {
-      localStorage.setItem("site-lang", next);
-    } catch (_) {
-      /* ignore */
-    }
-  };
-
-  langButtons.forEach((btn) => {
-    btn.addEventListener("click", () => applyLang(btn.dataset.lang || "zh"));
+function highlightSection() {
+  const threshold = nav.getBoundingClientRect().bottom + 60;
+  const bottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+  let active = 0;
+  sections.forEach((section, index) => {
+    if (section.getBoundingClientRect().top <= threshold) active = index;
   });
-
-  let initial = "zh";
-  try {
-    const saved = localStorage.getItem("site-lang");
-    if (saved === "en" || saved === "zh") initial = saved;
-  } catch (_) {
-    /* ignore */
+  // Several anchor links can lead to the same scroll position on tall screens.
+  if (bottom && window.scrollY > 0) {
+    const target = links.findIndex(link => link.hash === location.hash);
+    active = target >= 0 && sections[target].getBoundingClientRect().top >= nav.getBoundingClientRect().bottom
+      ? target : links.length - 1;
   }
-  applyLang(initial);
+  links.forEach((link, index) => {
+    if (index === active) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
 
-  const revealTargets = document.querySelectorAll(
-    ".section, .project-card, .edu-card, .award-group, .service-item, .skill-block, .hero-card"
-  );
+function setLanguage(language) {
+  const english = language === "en";
+  const locale = english ? "en" : "zh-CN";
+  document.documentElement.lang = locale;
+  nav.setAttribute("aria-label", english ? "Page navigation" : "页面导航");
+  const scholar = document.querySelector("#scholar");
+  const url = new URL(scholar.href);
+  url.searchParams.set("hl", locale);
+  scholar.href = url;
 
-  revealTargets.forEach((el) => el.classList.add("reveal"));
+  translations.forEach(entry => {
+    entry.node.textContent = entry[language];
+    if (entry.node.lang) entry.node.lang = locale;
+  });
+  languageButtons.forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+  });
+  highlightSection();
+}
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.06, rootMargin: "0px 0px -6% 0px" }
-    );
+languageButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    setLanguage(button.dataset.lang);
+    try {
+      localStorage.setItem("site-lang", button.dataset.lang);
+    } catch {
+      // The current page can still switch languages when storage is disabled.
+    }
+  });
+});
 
-    revealTargets.forEach((el) => observer.observe(el));
-  } else {
-    revealTargets.forEach((el) => el.classList.add("is-visible"));
-  }
+try {
+  if (localStorage.getItem("site-lang") === "en") setLanguage("en");
+} catch {
+  // Use the Chinese text provided by the HTML.
+}
 
-  setActive();
-  window.addEventListener("scroll", setActive, { passive: true });
-})();
+window.addEventListener("scroll", highlightSection, { passive: true });
+window.addEventListener("resize", highlightSection);
+window.addEventListener("hashchange", highlightSection);
+document.addEventListener("toggle", highlightSection, true);
+highlightSection();
