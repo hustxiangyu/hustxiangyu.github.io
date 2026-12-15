@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>朱翔宇 · Xiangyu Zhu</title>
-  <meta name="description" content="朱翔宇（Xiangyu Zhu），华中科技大学计算机学院博士生。研究高性能存储、近存计算与大语言模型推理加速。个人简介、学术论文与科研项目。" />
+  <title>Xiangyu Zhu</title>
+  <meta name="description" content="Xiangyu Zhu is a Ph.D. student at Huazhong University of Science and Technology studying high-performance storage, near-memory computing and LLM inference." />
   <link rel="canonical" href="https://hustxiangyu.github.io/" />
   <link rel="icon" type="image/svg+xml" href="images/layers.svg" />
-  <link rel="stylesheet" href="styles.css" />
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script src="script.js?v=2" defer></script>
 </head>
 <body>
   <svg class="icons" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -33,50 +33,45 @@
         <img src="images/layers.svg" width="31" height="31" alt="" />
         Xiangyu Zhu
       </a>
-      <nav aria-label="页面导航">
-        <a href="#about" data-en="About" aria-current="location">简介</a>
-        <a href="#publications" data-en="Papers">论文</a>
-        <a href="#research" data-en="Research">科研</a>
-        <a href="#education" data-en="Education">教育</a>
-        <a href="#awards" data-en="Awards">荣誉</a>
+      <nav aria-label="Page navigation">
+        <a href="#about" aria-current="location">About</a>
+        <a href="#publications">Papers</a>
+        <a href="#research">Research</a>
+        <a href="#education">Education</a>
+        <a href="#awards">Awards</a>
       </nav>
-      <div class="languages" role="group" aria-label="Language">
-        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="true">中文</button>
-        <span aria-hidden="true">/</span>
-        <button type="button" data-lang="en" lang="en" aria-pressed="false" aria-label="English">EN</button>
-      </div>
     </div>
   </header>
 
   <main class="container">
     <section id="about" aria-labelledby="name">
       <div class="identity">
-        <h1 id="name"><span lang="zh-CN">朱翔宇</span> <span lang="en">Xiangyu Zhu</span></h1>
-        <p class="affiliation"><span data-en="Ph.D. student, School of Computer Science">华中科技大学计算机学院</span><span data-en="Huazhong University of Science and Technology">博士研究生</span></p>
+        <h1 id="name">Xiangyu Zhu</h1>
+        <p class="affiliation"><span>Ph.D. student, School of Computer Science</span> <span>Huazhong University of Science and Technology</span></p>
       </div>
       <div class="portrait">
         <picture>
-          <source type="image/webp" srcset="images/me.webp" />
-          <img src="images/me.jpg" alt="朱翔宇 · Xiangyu Zhu" fetchpriority="high" width="2077" height="2466" />
+          <source media="(max-width: 640px)" type="image/webp" srcset="images/me.webp" />
+          <img src="images/me.jpg" alt="Xiangyu Zhu" fetchpriority="high" width="2077" height="2466" />
         </picture>
       </div>
-      <p class="bio" data-en="I study high-performance storage and near-memory computing. I focus on using high-bandwidth flash (HBF) to accelerate LLM inference and on allocating bandwidth across storage tiers.">我研究高性能存储与近存计算，关注高带宽闪存（HBF）在大语言模型推理中的应用，以及多层存储系统的带宽调度。</p>
+      <p class="bio">I study high-performance storage and near-memory computing. My research focuses on accelerating LLM inference with high-bandwidth flash (HBF) and allocating bandwidth across storage tiers.</p>
       <div class="contacts">
         <a href="mailto:hustxiangyu@hust.edu.cn"><svg aria-hidden="true"><use href="#mail"/></svg>hustxiangyu@hust.edu.cn</a>
-        <a id="scholar" href="https://scholar.google.com/citations?user=BppFN4YAAAAJ&amp;hl=zh-CN"><svg aria-hidden="true"><use href="#cap"/></svg>Google Scholar</a>
+        <a id="scholar" href="https://scholar.google.com/citations?user=BppFN4YAAAAJ&amp;hl=en"><svg aria-hidden="true"><use href="#cap"/></svg>Google Scholar</a>
         <a href="https://github.com/hustxiangyu"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
       </div>
     </section>
 
     <section id="publications">
-      <h2 data-en="Publications">学术论文</h2>
-      <article class="paper" lang="en">
+      <h2>Publications</h2>
+      <article class="paper">
         <p class="venue"><span><abbr title="IEEE Computer Architecture Letters">IEEE CAL</abbr> 2026</span>25(2), 423–427</p>
         <div>
           <h3>FLINT: Efficiently Exploiting High-Bandwidth Flash for Capacity-Scalable LLM Inference Acceleration</h3>
           <p class="authors">Geraldo F. Oliveira, <strong>Xiangyu Zhu</strong>, Ahmet Caner Yüzügüler, Vamanan Arulchelvan, Lukas Cavigelli, Luo Longfei, Jia Xinglei, Onur Mutlu, Zhou Ke, Shai Bergman, Arash Tavakkol, Ji Zhang</p>
           <details>
-            <summary><span data-en="arXiv preprint" lang="zh-CN">arXiv 预印本</span> <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+            <summary>arXiv preprint <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
             <div class="preprint">
               <p class="reference">arXiv:2608.25062 · 2026</p>
               <h4>FLINT: Efficiently Leveraging High Bandwidth Flash for Capacity-Scalable LLM Inference Acceleration</h4>
@@ -86,7 +81,7 @@
         </div>
       </article>
 
-      <article class="paper" lang="en">
+      <article class="paper">
         <p class="venue"><span><abbr title="Proceedings of the VLDB Endowment">PVLDB</abbr> 2026</span>19(12), 4209–4222</p>
         <div>
           <h3>A Unified Bandwidth Orchestration Framework for Hierarchical Data Storage Systems</h3>
@@ -96,96 +91,96 @@
     </section>
 
     <section id="research">
-      <h2 data-en="Research &amp; Projects">科研与项目</h2>
+      <h2>Research &amp; Projects</h2>
       <ul class="entries">
         <li>
-          <span class="date" data-en="2025 – Present">2025 至今</span>
+          <span class="date">2025 – Present</span>
           <div>
-            <h3 data-en="MoE inference on stacked DRAM · Research intern at ICT, CAS">堆叠 DRAM 近存计算上的 MoE 推理加速 · 中科院计算所实习</h3>
-            <p data-en="I work with Ying Wang on grouping experts and adjusting their replicas at runtime to balance load and reduce communication.">在王颖老师指导下，研究如何通过专家分组和动态调整副本来均衡负载、减少通信。</p>
+            <h3>MoE inference on stacked DRAM · Research intern at ICT, CAS</h3>
+            <p>I work with Ying Wang on grouping experts and adjusting their replicas at runtime to balance load and reduce communication.</p>
           </div>
         </li>
         <li>
           <span class="date">2025 – 2026</span>
           <div>
-            <h3 data-en="Traffic monitoring on eHiWAY FPGAs · Core member">基于 eHiWAY FPGA 的交通视频监控 · 核心成员</h3>
-            <p data-en="I combined a convolutional neural network with image segmentation and feature matching to locate objects in traffic footage.">在 FPGA 上部署卷积神经网络，结合图像分割和特征点匹配，定位交通视频中的目标。</p>
+            <h3>Traffic monitoring on eHiWAY FPGAs · Core member</h3>
+            <p>I combined a convolutional neural network with image segmentation and feature matching to locate objects in traffic footage.</p>
           </div>
         </li>
         <li>
           <span class="date">2024 – 2025</span>
           <div>
-            <h3 data-en="Real-time video processing on Anlogic FPGAs · Team lead">基于安路 FPGA 的实时视频处理 · 团队负责人</h3>
-            <p data-en="I led a team that built an image processing pipeline and deployed a quantized model for gesture recognition on the PH1A90.">带领团队在 PH1A90 上实现图像处理流水线，部署量化模型用于实时手势识别。</p>
+            <h3>Real-time video processing on Anlogic FPGAs · Team lead</h3>
+            <p>I led a team that built an image processing pipeline and deployed a quantized model for gesture recognition on the PH1A90.</p>
           </div>
         </li>
         <li>
           <span class="date">2024 – 2025</span>
           <div>
-            <h3 data-en="Inverse design for metasurface holography · Project lead">超表面全息成像逆向设计 · 国家级大创负责人</h3>
-            <p data-en="I trained neural networks to design metasurface elements and evaluated the designs with full-wave simulations at 940 nm.">利用神经网络逆向设计超表面单元，并在 940 nm 波段进行全波仿真验证。</p>
+            <h3>Inverse design for metasurface holography · Project lead</h3>
+            <p>I trained neural networks to design metasurface elements and evaluated the designs with full-wave simulations at 940 nm.</p>
           </div>
         </li>
       </ul>
     </section>
 
     <section id="education">
-      <h2 data-en="Education">教育背景</h2>
+      <h2>Education</h2>
       <ul class="entries">
         <li>
-          <span class="date" data-en="Sep 2026 – Present">2026.09 至今</span>
+          <span class="date">Sep 2026 – Present</span>
           <div>
-            <h3 data-en="Huazhong University of Science and Technology">华中科技大学</h3>
-            <p data-en="Ph.D. student, School of Computer Science · High-performance storage">计算机学院 · 博士研究生 · 高性能存储</p>
+            <h3>Huazhong University of Science and Technology</h3>
+            <p>Ph.D. student, School of Computer Science · High-performance storage</p>
           </div>
         </li>
         <li>
-          <span class="date" data-en="Sep 2022 – Jun 2026">2022.09 – 2026.06</span>
+          <span class="date">Sep 2022 – Jun 2026</span>
           <div>
-            <h3 data-en="Wuhan University of Technology">武汉理工大学</h3>
-            <p data-en="B.Eng. in Communication Engineering">通信工程 · 工学学士</p>
+            <h3>Wuhan University of Technology</h3>
+            <p>B.Eng. in Communication Engineering</p>
           </div>
         </li>
       </ul>
       <details id="service">
-        <summary><span data-en="Student leadership">学生工作</span> <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+        <summary>Student leadership <svg aria-hidden="true"><use href="#chevron"/></svg></summary>
         <ul class="entries">
-          <li><span class="date">2024 – 2025</span><span data-en="President, WHUT Photography Association">武汉理工大学摄影协会会长</span></li>
-          <li><span class="date">2023 – 2024</span><span data-en="Vice President, Youth Volunteer Association, School of Information Engineering">信息工程学院青年志愿者协会副会长</span></li>
+          <li><span class="date">2024 – 2025</span><span>President, WHUT Photography Association</span></li>
+          <li><span class="date">2023 – 2024</span><span>Vice President, Youth Volunteer Association, School of Information Engineering</span></li>
         </ul>
       </details>
     </section>
 
     <section id="awards">
-      <h2 data-en="Honors &amp; Awards">荣誉与奖励</h2>
+      <h2>Honors &amp; Awards</h2>
       <ul class="entries">
         <li>
           <time class="date" datetime="2025">2025</time>
           <ul>
-            <li data-en="National First Prize, 9th National Undergraduate IC Innovation and Entrepreneurship Competition">获第九届全国大学生集成电路创新创业大赛全国一等奖</li>
-            <li data-en="Hubei Second Prize, 12th Datang Cup National ICT Competition">获第十二届“大唐杯”全国大学生新一代信息通信技术大赛湖北赛区二等奖</li>
-            <li data-en="Hubei Third Prize, TI Cup National Undergraduate Electronics Design Contest">获 TI 杯全国大学生电子设计竞赛湖北赛区三等奖</li>
+            <li>National First Prize, 9th National Undergraduate IC Innovation and Entrepreneurship Competition</li>
+            <li>Hubei Second Prize, 12th Datang Cup National ICT Competition</li>
+            <li>Hubei Third Prize, TI Cup National Undergraduate Electronics Design Contest</li>
           </ul>
         </li>
         <li>
           <time class="date" datetime="2024">2024</time>
           <ul>
-            <li data-en="National First Prize, 7th National Embedded Chip and System Design Contest, FPGA Track">获第七届全国大学生嵌入式芯片与系统设计竞赛 FPGA 创新设计全国一等奖</li>
-            <li data-en="First-Class Scholarship and Outstanding Youth League Cadre, Wuhan University of Technology">获武汉理工大学一等奖学金、优秀共青团干部称号</li>
+            <li>National First Prize, 7th National Embedded Chip and System Design Contest, FPGA Track</li>
+            <li>First-Class Scholarship and Outstanding Youth League Cadre, Wuhan University of Technology</li>
           </ul>
         </li>
         <li>
           <time class="date" datetime="2023">2023</time>
           <ul>
-            <li data-en="First-Class Scholarship and Merit Student Award, Wuhan University of Technology">获武汉理工大学一等奖学金、三好学生称号</li>
+            <li>First-Class Scholarship and Merit Student Award, Wuhan University of Technology</li>
           </ul>
         </li>
       </ul>
     </section>
   </main>
   <footer class="container">
-    <span>© 2026 朱翔宇 · Xiangyu Zhu</span>
-    <a href="#about"><span data-en="Back to top">返回顶部</span> ↑</a>
+    <span>© 2026 Xiangyu Zhu</span>
+    <a href="#about">Back to top ↑</a>
   </footer>
 </body>
 </html>
